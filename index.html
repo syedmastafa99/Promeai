@@ -1,1 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Solofounder AI — the company that runs itself</title>
+  <meta name="description" content="Solofounder AI gives one founder an autonomous team of 13 agents that build, market, sell, and get paid. You only approve the decisions that matter." />
+  <meta name="theme-color" content="#0A0C0A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css?v=8" />
+  <link rel="stylesheet" href="assets/views.css?v=4" />
+  <link rel="stylesheet" href="assets/overlays.css?v=9" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="logo" href="#" data-action="nav" data-view="command" aria-label="Solofounder AI home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3.2c.5 3.9 1.9 5.3 5.8 5.8-3.9.5-5.3 1.9-5.8 5.8-.5-3.9-1.9-5.3-5.8-5.8 3.9-.5 5.3-1.9 5.8-5.8Z" fill="currentColor"/><path d="M17.4 14.2c.3 2.1 1 2.8 3.1 3.1-2.1.3-2.8 1-3.1 3.1-.3-2.1-1-2.8-3.1-3.1 2.1-.3 2.8-1 3.1-3.1Z" fill="currentColor" opacity=".55"/></svg>
+        </span>
+        <span class="logo-word">solofounder<span class="logo-ai">AI</span></span>
+      </a>
 
+      <nav class="nav" id="nav" aria-label="Primary"></nav>
+
+      <div class="sidebar-foot">
+        <div class="sidebar-status">
+          <span class="pulse-dot"></span>
+          <span><strong id="agents-online">13</strong> agents online</span>
+        </div>
+        <button class="founder" data-action="open-founder">
+          <span class="avatar avatar-founder">SM</span>
+          <span class="founder-meta">
+            <span class="founder-name">Syed Mastafa</span>
+            <span class="founder-role">Founder · Prome AI</span>
+          </span>
+          <span class="founder-more" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" data-action="open-sidebar" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="topbar-title">
+            <h1 id="view-title">Command center</h1>
+            <p id="view-sub">Tuesday, December 30</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="search-btn" id="search-btn" data-action="open-palette" aria-label="Search and commands">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <span class="search-label">Search or run a command</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <div class="autonomy-wrap" id="autonomy-wrap">
+            <button class="autonomy-btn" id="autonomy-btn" data-action="toggle-autonomy" aria-haspopup="true" aria-expanded="false">
+              <span class="autonomy-dot" id="autonomy-dot"></span>
+              <span id="autonomy-label">Supervised</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="menu autonomy-menu" id="autonomy-menu" hidden></div>
+          </div>
+          <div class="live-pill"><span class="pulse-dot"></span>Agents live</div>
+          <button class="icon-btn bell-btn" data-action="nav" data-view="approvals" aria-label="Approvals">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>
+            <span class="bell-dot" id="bell-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="view" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"></nav>
+
+  <div id="sidebar-scrim" class="sidebar-scrim" data-action="close-sidebar"></div>
+  <div id="drawer-root"></div>
+  <div id="palette-root"></div>
+  <div class="toasts" id="toast-root" aria-live="polite"></div>
+
+  <script src="assets/data.js?v=5"></script>
+  <script src="assets/views-core.js?v=6"></script>
+  <script src="assets/views-more.js?v=6"></script>
+  <script src="assets/views-console.js?v=5"></script>
+  <script src="assets/app-core.js?v=7"></script>
+  <script src="assets/app-actions.js?v=7"></script>
+</body>
+</html>
